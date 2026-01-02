@@ -1,0 +1,18 @@
+# Core dependencies
+gymnasium>=0.29.0
+stable-baselines3>=2.0.0
+torch>=2.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+
+# PyBullet for physics simulation
+pybullet>=3.2.5
+
+# YOLOv8 segmentation model (ultralytics)
+ultralytics>=8.0.0
+
+# TensorBoard for monitoring
+tensorboard>=2.13.0
+
+# Utilities
+tqdm>=4.65.0

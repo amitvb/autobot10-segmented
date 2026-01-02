@@ -1,0 +1,118 @@
+# Ignore everything by default
+*
+
+# Include essential directories
+!assets/
+!urdf/
+!models/
+!logs/
+!pose_renders/
+
+# Include top-level essential files
+!README.md
+!requirements.txt
+!train.py
+!train_gray.py
+!eval.py
+!eval_gray.py
+!inference.py
+!chess_board_env.py
+!board_finder.py
+!test_board_finder.py
+!visualize_starting_pose.py
+!render_pose_variants.py
+!render_forward_bend_variants.py
+!.gitignore
+
+# ===== ASSETS DIRECTORY =====
+!assets/table.urdf
+!assets/chess_pieces/
+!assets/chess_pieces/OBJ/
+!assets/chess_pieces/OBJ/*.obj
+!assets/chess_pieces/OBJ/*.mtl
+!assets/chess_pieces/Textures/
+!assets/chess_pieces/Textures/*.png
+
+# ===== URDF DIRECTORY =====
+!urdf/dofbot.urdf
+!urdf/meshes/
+!urdf/meshes/*.STL
+
+# ===== MODELS DIRECTORY =====
+# Include model directories
+!models/v10-segmented/
+
+# Only include the FINAL trained model (100k steps)
+!models/v10-segmented/board_view_v10_final_20260101_181232.zip
+
+# Exclude all intermediate checkpoints
+models/v10-segmented/board_view_v10_*_steps.zip
+
+# Exclude other model variants
+models/v10/
+models/v10_gray/
+
+# ===== LOGS DIRECTORY =====
+# Include video directory
+!logs/videos_v10-segmented/
+
+# Only include the FINAL evaluation video (100k steps)
+!logs/videos_v10-segmented/eval_v10_step_100000.mp4
+
+# Exclude all other videos (except 100000)
+logs/videos_v10-segmented/eval_v10_step_[0-9].mp4
+logs/videos_v10-segmented/eval_v10_step_[0-9][0-9].mp4
+logs/videos_v10-segmented/eval_v10_step_[0-9][0-9][0-9].mp4
+logs/videos_v10-segmented/eval_v10_step_[0-9][0-9][0-9][0-9].mp4
+logs/videos_v10-segmented/eval_v10_step_[0-9][0-9][0-9][0-9][0-9].mp4
+logs/videos_v10-segmented/eval_v10_step_[0-8]*.mp4
+logs/videos_v10-segmented/eval_v10_step_9[0-9]*.mp4
+logs/videos/
+logs/videos_v10/
+logs/videos_v10_gray/
+logs/tensorboard/
+logs/test_v10/
+
+# ===== POSE_RENDERS DIRECTORY =====
+# Include pose render images
+!pose_renders/*.png
+
+# ===== GENERAL EXCLUSIONS =====
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.py[cod]
+
+# Virtual environments
+venv/
+venv312/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# Training artifacts
+*.pkl
+*.json
+*.csv

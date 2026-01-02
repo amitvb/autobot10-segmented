@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<robot name="arm">
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/base_link.STL" />
+            </geometry>
+            <material name="">
+                <color rgba="0.592156862745098 0.666666666666667 0.682352941176471 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/base_link.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <link name="link1">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link1.STL" />
+            </geometry>
+            <material name="">
+                <color rgba="0 0.627450980392157 0.235294117647059 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link1.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint1" type="continuous">
+        <origin xyz="0 0 0.06605" rpy="-0.010805 0 0" />
+        <parent link="base_link" />
+        <child link="link1" />
+        <axis xyz="0 0 1" />
+        <limit effort="30" velocity="1.0"/>
+    </joint>
+    <link name="link2">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link2.STL" />
+            </geometry>
+            <material name="">
+                <color rgba="0.592156862745098 0.666666666666667 0.682352941176471 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link2.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint2" type="revolute">
+        <origin xyz="0 -0.00031873 0.04145" rpy="0 1.5708 0" />
+        <parent link="link1" />
+        <child link="link2" />
+        <axis xyz="0 0 1" />
+        <limit effort="30" velocity="1.0" lower="-1.5708" upper="1.5708"/>
+    </joint>
+    <link name="link3">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link3.STL" />
+            </geometry>
+            <material name="">
+                <color rgba="0 0.627450980392157 0.235294117647059 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link3.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint3" type="revolute">
+        <origin xyz="-0.08285 0 0" rpy="0 0 0" />
+        <parent link="link2" />
+        <child link="link3" />
+        <axis xyz="0 0 1" />
+        <limit effort="30" velocity="1.0" lower="-1.5708" upper="1.5708"/>
+    </joint>
+    <link name="link4">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link4.STL" />
+            </geometry>
+            <material name="">
+                <color rgba="0.592156862745098 0.666666666666667 0.682352941176471 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link4.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint4" type="revolute">
+        <origin xyz="-0.08285 0 0" rpy="0 0 0.0083081" />
+        <parent link="link3" />
+        <child link="link4" />
+        <axis xyz="0 0 1" />
+        <limit effort="30" velocity="1.0" lower="-1.5708" upper="1.5708"/>
+    </joint>
+    <!-- link5 -->
+    <link name="link5">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="meshes/link5.STL"/>
+            </geometry>
+            <material name="">
+                <color rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/link5.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- joint5 -->
+    <joint name="joint5" type="revolute">
+        <origin xyz="-0.07385 -0.001 0" rpy="0 -1.57 0"/>
+        <axis xyz="0 0 1"/>
+        <parent link="link4"/>
+        <child link="link5"/>
+        <limit effort="30" velocity="1.0" lower="-1.5708" upper="3.1416"/>
+    </joint>
+    <!-- Camera Mount Bracket - FINAL CONFIGURATION -->
+    <!-- Variant: FINAL_TRIM_50mm -->
+    <!-- Description: Plate trimmed to 50mm, camera at X+10, Y+4, length 26mm -->
+    <!-- Link4 attachment: xyz=[-0.035, -0.02375, -0.002] -->
+    <!-- Plate attachment: RIGHT EDGE -->
+    <!-- Plate dimensions: 35mm x 50mm x 3mm (16.5mm after camera) -->
+    
+    <!-- Main bracket plate (gray) with offset origin -->
+    <link name="camera_bracket">
+        <visual>
+            <origin xyz="0.000000 -0.025000 0.000000" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.035 0.050 0.003"/>
+            </geometry>
+            <material name="bracket_gray">
+                <color rgba="0.7 0.7 0.7 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.000000 -0.025000 0.000000" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.035 0.050 0.003"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.020"/>
+            <inertia ixx="0.000005" ixy="0" ixz="0" iyy="0.000010" iyz="0" izz="0.000012"/>
+        </inertial>
+    </link>
+    
+    <joint name="bracket_mount_joint" type="fixed">
+        <origin xyz="-0.035000 -0.023750 -0.002000" rpy="0.000000 -1.570800 0.000000"/>
+        <parent link="link4"/>
+        <child link="camera_bracket"/>
+    </joint>
+
+    <!-- Corner marker: front_left -->
+    <link name="corner_front_left">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.003"/>
+            </geometry>
+            <material name="corner_front_left_color">
+                <color rgba="1 0 0 1"/>
+            </material>
+        </visual>
+    </link>
+    
+    <joint name="corner_front_left_joint" type="fixed">
+        <origin xyz="0.0175 0.0 0.0" rpy="0 0 0"/>
+        <parent link="camera_bracket"/>
+        <child link="corner_front_left"/>
+    </joint>
+
+    <!-- Corner marker: front_right -->
+    <link name="corner_front_right">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.003"/>
+            </geometry>
+            <material name="corner_front_right_color">
+                <color rgba="0 1 0 1"/>
+            </material>
+        </visual>
+    </link>
+    
+    <joint name="corner_front_right_joint" type="fixed">
+        <origin xyz="0.0175 -0.050 0.0" rpy="0 0 0"/>
+        <parent link="camera_bracket"/>
+        <child link="corner_front_right"/>
+    </joint>
+
+    <!-- Corner marker: back_left -->
+    <link name="corner_back_left">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.003"/>
+            </geometry>
+            <material name="corner_back_left_color">
+                <color rgba="0 0 1 1"/>
+            </material>
+        </visual>
+    </link>
+    
+    <joint name="corner_back_left_joint" type="fixed">
+        <origin xyz="-0.0175 0.0 0.0" rpy="0 0 0"/>
+        <parent link="camera_bracket"/>
+        <child link="corner_back_left"/>
+    </joint>
+
+    <!-- Corner marker: back_right -->
+    <link name="corner_back_right">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.003"/>
+            </geometry>
+            <material name="corner_back_right_color">
+                <color rgba="1 1 0 1"/>
+            </material>
+        </visual>
+    </link>
+    
+    <joint name="corner_back_right_joint" type="fixed">
+        <origin xyz="-0.0175 -0.050 0.0" rpy="0 0 0"/>
+        <parent link="camera_bracket"/>
+        <child link="corner_back_right"/>
+    </joint>
+
+    <!-- Attachment point marker (where plate connects to link4) -->
+    <link name="attachment_marker">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.005"/>
+            </geometry>
+            <material name="attachment_magenta">
+                <color rgba="1 0 1 1"/>
+            </material>
+        </visual>
+    </link>
+    
+    <joint name="attachment_marker_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="camera_bracket"/>
+        <child link="attachment_marker"/>
+    </joint>
+
+    <!-- Camera perpendicular to bracket plate -->
+    <link name="camera">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.006" length="0.026"/>
+            </geometry>
+            <material name="camera_blue">
+                <color rgba="0.2 0.2 0.8 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.006" length="0.026"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.008"/>
+            <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000002" iyz="0" izz="0.000001"/>
+        </inertial>
+    </link>
+    
+    <joint name="camera_mount_joint" type="fixed">
+        <origin xyz="0.003000 -0.033500 0.016000" rpy="0 0 0"/>
+        <parent link="camera_bracket"/>
+        <child link="camera"/>
+    </joint>
+    
+    <!-- Camera Lens Indicator -->
+    <link name="camera_lens">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.0048" length="0.004"/>
+            </geometry>
+            <material name="lens_yellow">
+                <color rgba="1 1 0 1"/>
+            </material>
+        </visual>
+    </link>
+    
+    <joint name="lens_joint" type="fixed">
+        <origin xyz="0 0 0.016" rpy="0 0 0"/>
+        <parent link="camera"/>
+        <child link="camera_lens"/>
+    </joint>
+</robot>
