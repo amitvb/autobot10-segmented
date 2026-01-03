@@ -64,7 +64,8 @@ class V10Inference:
         
         # V10 environment parameters
         self.action_scale = 0.25
-        self.joint_lower_limits = np.array([-1.57, -0.2, -1.0, -1.2, -1.57])
+        # Hardware-constrained limits: wrist (joint 4) cannot go below 0° on physical DofBot
+        self.joint_lower_limits = np.array([-1.57, -0.2, -1.0, -1.2, 0.0])
         self.joint_upper_limits = np.array([1.57, 1.6, 1.4, 1.2, 1.57])
         
         # Initialize velocity tracking
@@ -100,11 +101,32 @@ class V10Inference:
         # Action is velocity command, scaled by action_scale
         velocity_command = action * self.action_scale
         
+        # Apply soft constraint damping near joint limits to prevent convergence
+        # Buffer zone: 0.15 radians (~8.6°) from limits
+        buffer_zone = 0.15
+        damping_factors = np.ones(5)
+        
+        for i in range(5):
+            # Distance from lower and upper limits
+            dist_to_lower = current_joint_angles[i] - self.joint_lower_limits[i]
+            dist_to_upper = self.joint_upper_limits[i] - current_joint_angles[i]
+            
+            # Damp actions pushing toward limits when in buffer zone
+            if velocity_command[i] < 0 and dist_to_lower < buffer_zone:
+                # Approaching lower limit - damp negative actions
+                damping_factors[i] = max(0.1, dist_to_lower / buffer_zone)
+            elif velocity_command[i] > 0 and dist_to_upper < buffer_zone:
+                # Approaching upper limit - damp positive actions
+                damping_factors[i] = max(0.1, dist_to_upper / buffer_zone)
+        
+        # Apply damping
+        velocity_command = velocity_command * damping_factors
+        
         # Apply velocity to get new positions (assuming ~0.1s timestep)
         dt = 0.1  # Approximate timestep
         next_joint_angles = current_joint_angles + velocity_command * dt
         
-        # Clip to joint limits
+        # Clip to joint limits (hard constraint as final safety)
         next_joint_angles = np.clip(
             next_joint_angles,
             self.joint_lower_limits,
@@ -237,7 +259,8 @@ class V10SegmentedInference:
         
         # V10 environment parameters
         self.action_scale = 0.25
-        self.joint_lower_limits = np.array([-1.57, -0.2, -1.0, -1.2, -1.57])
+        # Hardware-constrained limits: wrist (joint 4) cannot go below 0° on physical DofBot
+        self.joint_lower_limits = np.array([-1.57, -0.2, -1.0, -1.2, 0.0])
         self.joint_upper_limits = np.array([1.57, 1.6, 1.4, 1.2, 1.57])
         
         # Image dimensions for feature normalization
@@ -324,11 +347,32 @@ class V10SegmentedInference:
         # Action is velocity command, scaled by action_scale
         velocity_command = action * self.action_scale
         
+        # Apply soft constraint damping near joint limits to prevent convergence
+        # Buffer zone: 0.15 radians (~8.6°) from limits
+        buffer_zone = 0.15
+        damping_factors = np.ones(5)
+        
+        for i in range(5):
+            # Distance from lower and upper limits
+            dist_to_lower = current_joint_angles[i] - self.joint_lower_limits[i]
+            dist_to_upper = self.joint_upper_limits[i] - current_joint_angles[i]
+            
+            # Damp actions pushing toward limits when in buffer zone
+            if velocity_command[i] < 0 and dist_to_lower < buffer_zone:
+                # Approaching lower limit - damp negative actions
+                damping_factors[i] = max(0.1, dist_to_lower / buffer_zone)
+            elif velocity_command[i] > 0 and dist_to_upper < buffer_zone:
+                # Approaching upper limit - damp positive actions
+                damping_factors[i] = max(0.1, dist_to_upper / buffer_zone)
+        
+        # Apply damping
+        velocity_command = velocity_command * damping_factors
+        
         # Apply velocity to get new positions (assuming ~0.1s timestep)
         dt = 0.1  # Approximate timestep
         next_joint_angles = current_joint_angles + velocity_command * dt
         
-        # Clip to joint limits
+        # Clip to joint limits (hard constraint as final safety)
         next_joint_angles = np.clip(
             next_joint_angles,
             self.joint_lower_limits,
@@ -343,7 +387,7 @@ class V10SegmentedInference:
             'action': action,
             'observation': observation,
             'velocity_command': velocity_command,
-            'segmentation_features': seg_features
+            'segmentation_features': seg_features,
         }
     
     def reset_velocities(self):

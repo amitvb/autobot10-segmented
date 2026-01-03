@@ -34,12 +34,12 @@
             </geometry>
         </collision>
     </link>
-    <joint name="joint1" type="continuous">
+    <joint name="joint1" type="revolute">
         <origin xyz="0 0 0.06605" rpy="-0.010805 0 0" />
         <parent link="base_link" />
         <child link="link1" />
         <axis xyz="0 0 1" />
-        <limit effort="30" velocity="1.0"/>
+        <limit effort="30" velocity="1.0" lower="-1.5708" upper="1.5708"/>
     </joint>
     <link name="link2">
         <visual>
@@ -137,7 +137,7 @@
         <axis xyz="0 0 1"/>
         <parent link="link4"/>
         <child link="link5"/>
-        <limit effort="30" velocity="1.0" lower="-1.5708" upper="3.1416"/>
+        <limit effort="30" velocity="1.0" lower="-1.5708" upper="1.5708"/>
     </joint>
     <!-- Camera Mount Bracket - FINAL CONFIGURATION -->
     <!-- Variant: FINAL_TRIM_50mm -->

@@ -189,11 +189,14 @@ class ChessBoardEnvV2(gym.Env):
         self.floor_solid_gray = floor_solid_gray
         
         # Joint limits (5 DOF) - match URDF limits
-        # Joint 0: Base rotation -90° to +90°
-        # Joints 1-3: -90° to +90° (full range for exploration)
-        # Joint 4: -90° to +180°
+        # All joints: -90° to +90° (matching physical hardware servo range: 0° to 180°, centered at 90°)
+        # Joint 0: Base rotation
+        # Joint 1: Shoulder
+        # Joint 2: Elbow
+        # Joint 3: Wrist pitch
+        # Joint 4: Wrist roll
         self.joint_lower_limits = np.array([-np.pi/2, -np.pi/2, -np.pi/2, -np.pi/2, -np.pi/2])
-        self.joint_upper_limits = np.array([np.pi/2, np.pi/2, np.pi/2, np.pi/2, np.pi])
+        self.joint_upper_limits = np.array([np.pi/2, np.pi/2, np.pi/2, np.pi/2, np.pi/2])
         
         # Wrist constraint: keep joint 3 (wrist pitch) near horizontal
         # This keeps the gripper pointing forward/down, not into camera view
